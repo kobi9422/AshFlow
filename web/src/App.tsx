@@ -72,6 +72,94 @@ function TransparencyDashboard() {
         </div>
       </div>
 
+      {/* Token Manager - Core Feature */}
+      <div className="bg-gradient-to-r from-purple-500/20 to-pink-500/20 backdrop-blur-lg rounded-2xl p-8 border border-purple-500/30">
+        <div className="text-center mb-8">
+          <h2 className="text-3xl font-bold text-white mb-4">🎯 Automatic Token Burn Manager</h2>
+          <p className="text-gray-300 text-lg max-w-4xl mx-auto">
+            Add any token to start automatic burns. Our system will monitor PumpFun trades and automatically burn tokens using collected fees.
+          </p>
+        </div>
+
+        {/* Token Input Section */}
+        <div className="max-w-2xl mx-auto mb-8">
+          <div className="bg-white/10 rounded-xl p-6 border border-white/20">
+            <div className="flex flex-col space-y-4">
+              <div>
+                <label className="block text-white font-medium mb-2">Token Contract Address</label>
+                <input 
+                  type="text" 
+                  placeholder="Enter token contract address (e.g., EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v)"
+                  className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-purple-400 transition-colors"
+                />
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-white font-medium mb-2">Burn Threshold (SOL)</label>
+                  <input 
+                    type="number" 
+                    placeholder="0.01"
+                    step="0.001"
+                    className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-purple-400 transition-colors"
+                  />
+                </div>
+                <div>
+                  <label className="block text-white font-medium mb-2">Burn Interval (minutes)</label>
+                  <select className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:border-purple-400 transition-colors">
+                    <option value="30">30 minutes</option>
+                    <option value="60">1 hour</option>
+                    <option value="120">2 hours</option>
+                    <option value="360">6 hours</option>
+                  </select>
+                </div>
+              </div>
+              <button className="w-full px-6 py-4 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-semibold rounded-lg transition-all duration-200 flex items-center justify-center space-x-2">
+                <span>🚀</span>
+                <span>Start Automatic Burns</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Active Tokens List */}
+        <div className="bg-white/10 rounded-xl p-6 border border-white/20">
+          <h3 className="text-xl font-semibold text-white mb-4 flex items-center">
+            <span className="mr-2">🔥</span>
+            Active Burn Tokens
+          </h3>
+          <div className="space-y-3">
+            {/* Example active token */}
+            <div className="bg-white/10 rounded-lg p-4 flex items-center justify-between">
+              <div className="flex items-center space-x-4">
+                <div className="w-10 h-10 bg-orange-500/20 rounded-full flex items-center justify-center">
+                  <span className="text-orange-400 font-bold">T</span>
+                </div>
+                <div>
+                  <p className="text-white font-medium">Example Token (EXAMPLE)</p>
+                  <p className="text-gray-400 text-sm">EPjF...Dt1v • Next burn in 23 minutes</p>
+                </div>
+              </div>
+              <div className="flex items-center space-x-4">
+                <div className="text-right">
+                  <p className="text-green-400 font-medium">1,234,567 burned</p>
+                  <p className="text-gray-400 text-sm">Last: 2 hours ago</p>
+                </div>
+                <button className="px-3 py-1 bg-red-500/20 hover:bg-red-500/30 text-red-400 rounded-lg border border-red-500/30 transition-colors">
+                  Stop
+                </button>
+              </div>
+            </div>
+            
+            {/* Empty state */}
+            <div className="text-center py-8 text-gray-400">
+              <div className="text-4xl mb-2">🎯</div>
+              <p>No active burn tokens yet</p>
+              <p className="text-sm">Add a token above to start automatic burns</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* Trust Indicators */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 text-center">
